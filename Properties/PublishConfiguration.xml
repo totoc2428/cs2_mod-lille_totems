@@ -1,0 +1,21 @@
+<Publish>
+  <!-- Pas encore de ModId : à publier seulement après le test en jeu. -->
+  <DisplayName Value="Lille Station Totems" />
+  <ShortDescription Value="Lille metro style station totems (M cube, information totem) for Station Pylon Asset." />
+  <LongDescription>
+Two station totems inspired by Lille street furniture, driven by Station Pylon Asset:
+- the lit M cube on a pole, showing the city's subway operator logo on its four faces;
+- an information totem with a red pictogram cube, the station name and the served lines.
+
+Select a totem and use the Station Pylon panel to link it to a station.
+Logos follow the "City line operator" of Station Entrance Visuals.
+  </LongDescription>
+  <Thumbnail Value="Properties/Thumbnail.png" />
+  <Tag Value="Code Mod" />
+  <Tag Value="Prop" />
+  <ModVersion Value="0.1.0" />
+  <GameVersion Value="1.*" />
+  <Dependency Id="92908" />
+  <Dependency Id="95823" />
+  <Dependency Id="115701" />
+</Publish>

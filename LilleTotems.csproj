@@ -1,0 +1,91 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Projet autonome : il référence directement les DLL du jeu au lieu d'importer
+    Mod.props / Mod.targets de la toolchain officielle (pas de post-processeur
+    Burst nécessaire, ce mod ne contient ni job ni système ECS).
+
+    Chemins surchargeables en ligne de commande :
+      dotnet build -c Release -p:GameManagedPath="X:\...\Cities2_Data\Managed"
+      dotnet build -c Release -p:Deploy=false      (compile sans copier dans le jeu)
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <AssemblyName>LilleTotems</AssemblyName>
+    <RootNamespace>LilleTotems</RootNamespace>
+    <Version>1.0.0</Version>
+    <Configurations>Debug;Release</Configurations>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <PublishConfigurationPath>Properties\PublishConfiguration.xml</PublishConfigurationPath>
+  </PropertyGroup>
+
+  <!-- Dossier Managed du jeu : variable de la toolchain si elle est valide, sinon l'installation Steam sur D: -->
+  <PropertyGroup Condition="'$(GameManagedPath)' == '' AND Exists('$(CSII_MANAGEDPATH)\Game.dll')">
+    <GameManagedPath>$(CSII_MANAGEDPATH)</GameManagedPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(GameManagedPath)' == ''">
+    <GameManagedPath>D:\SteamLibrary\steamapps\common\Cities Skylines II\Cities2_Data\Managed</GameManagedPath>
+  </PropertyGroup>
+
+  <!-- Dossier des mods locaux du jeu -->
+  <PropertyGroup Condition="'$(LocalModsPath)' == '' AND '$(CSII_LOCALMODSPATH)' != ''">
+    <LocalModsPath>$(CSII_LOCALMODSPATH)</LocalModsPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(LocalModsPath)' == ''">
+    <LocalModsPath>$(USERPROFILE)\AppData\LocalLow\Colossal Order\Cities Skylines II\Mods</LocalModsPath>
+  </PropertyGroup>
+  <PropertyGroup>
+    <DeployDir>$(LocalModsPath)\$(AssemblyName)</DeployDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="mscorlib"><HintPath>$(GameManagedPath)\mscorlib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="netstandard"><HintPath>$(GameManagedPath)\netstandard.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System"><HintPath>$(GameManagedPath)\System.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Core"><HintPath>$(GameManagedPath)\System.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Xml"><HintPath>$(GameManagedPath)\System.Xml.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Game"><HintPath>$(GameManagedPath)\Game.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Colossal.Core"><HintPath>$(GameManagedPath)\Colossal.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Colossal.Logging"><HintPath>$(GameManagedPath)\Colossal.Logging.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Colossal.Localization"><HintPath>$(GameManagedPath)\Colossal.Localization.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Colossal.IO.AssetDatabase"><HintPath>$(GameManagedPath)\Colossal.IO.AssetDatabase.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Colossal.UI"><HintPath>$(GameManagedPath)\Colossal.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Colossal.UI.Binding"><HintPath>$(GameManagedPath)\Colossal.UI.Binding.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Entities"><HintPath>$(GameManagedPath)\Unity.Entities.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(GameManagedPath)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <!-- Requises par les surcharges de IWriter / IReader (sauvegarde du choix des logos du cube) -->
+    <Reference Include="Unity.Mathematics"><HintPath>$(GameManagedPath)\Unity.Mathematics.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Collections"><HintPath>$(GameManagedPath)\Unity.Collections.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Colossal.Mathematics"><HintPath>$(GameManagedPath)\Colossal.Mathematics.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Harmony 2.3.3, comme Station Entrance Visuals et Station Pylon. Les mods locaux se chargent en premier : une version plus ancienne ici casserait ces mods. 0Harmony.dll est livré avec le mod. -->
+    <PackageReference Include="Lib.Harmony" Version="2.3.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Resources\**\*.*" />
+  </ItemGroup>
+
+  <Target Name="CheckGamePath" BeforeTargets="BeforeBuild">
+    <Error Condition="!Exists('$(GameManagedPath)\Game.dll')"
+           Text="Game.dll introuvable dans '$(GameManagedPath)'. Passer -p:GameManagedPath=&quot;...\Cities2_Data\Managed&quot;." />
+  </Target>
+
+  <!-- Copie le mod dans le dossier des mods locaux du jeu -->
+  <Target Name="DeployToGame" AfterTargets="Build" Condition="'$(Deploy)' != 'false'">
+    <ItemGroup>
+      <ModBinaries Include="$(TargetPath);$(OutDir)0Harmony.dll" />
+      <ModResources Include="Resources\**\*.*" />
+    </ItemGroup>
+    <Message Text="Déploiement vers $(DeployDir)" Importance="high" />
+    <Copy SourceFiles="@(ModBinaries)" DestinationFolder="$(DeployDir)" />
+    <Copy SourceFiles="@(ModResources)" DestinationFiles="@(ModResources->'$(DeployDir)\%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
+
+</Project>

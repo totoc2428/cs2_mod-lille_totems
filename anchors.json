@@ -1,0 +1,262 @@
+{
+  "description": "Ancres des zones Write Everywhere, en mètres depuis le pivot du prop (au sol). offsetPosition/offsetRotation : repère du jeu, à recopier dans les .wedefault.xml. Rotation Y : 0 = face tournée vers +Z (comme « Side 1 » de Station Pylon).",
+  "axes": "jeu = (-x, z, -y) Blender ; à confirmer par l'import test",
+  "assets": {
+    "LilleTotemCube": [
+      {
+        "name": "face_avant",
+        "usage": "logo exploitant (métro)",
+        "offsetPosition": {
+          "x": 0.0,
+          "y": 4.575,
+          "z": 0.558
+        },
+        "offsetRotation": {
+          "x": 0,
+          "y": 0.0,
+          "z": 0
+        },
+        "width": 0.95,
+        "height": 0.95,
+        "blender": {
+          "x": 0.0,
+          "y": -0.558,
+          "z": 4.575
+        }
+      },
+      {
+        "name": "face_droite",
+        "usage": "logo exploitant (métro)",
+        "offsetPosition": {
+          "x": -0.558,
+          "y": 4.575,
+          "z": 0.0
+        },
+        "offsetRotation": {
+          "x": 0,
+          "y": 270.0,
+          "z": 0
+        },
+        "width": 0.95,
+        "height": 0.95,
+        "blender": {
+          "x": 0.558,
+          "y": 0.0,
+          "z": 4.575
+        }
+      },
+      {
+        "name": "face_arriere",
+        "usage": "logo exploitant (métro)",
+        "offsetPosition": {
+          "x": 0.0,
+          "y": 4.575,
+          "z": -0.558
+        },
+        "offsetRotation": {
+          "x": 0,
+          "y": 180.0,
+          "z": 0
+        },
+        "width": 0.95,
+        "height": 0.95,
+        "blender": {
+          "x": 0.0,
+          "y": 0.558,
+          "z": 4.575
+        }
+      },
+      {
+        "name": "face_gauche",
+        "usage": "logo exploitant (métro)",
+        "offsetPosition": {
+          "x": 0.558,
+          "y": 4.575,
+          "z": 0.0
+        },
+        "offsetRotation": {
+          "x": 0,
+          "y": 90.0,
+          "z": 0
+        },
+        "width": 0.95,
+        "height": 0.95,
+        "blender": {
+          "x": -0.558,
+          "y": 0.0,
+          "z": 4.575
+        }
+      }
+    ],
+    "LilleTotemInfo": [
+      {
+        "name": "picto_recto",
+        "usage": "logo exploitant (métro), sur le chapeau",
+        "offsetPosition": {
+          "x": 0.0,
+          "y": 3.4,
+          "z": 0.163
+        },
+        "offsetRotation": {
+          "x": 0,
+          "y": 0.0,
+          "z": 0
+        },
+        "width": 0.28,
+        "height": 0.28,
+        "blender": {
+          "x": 0.0,
+          "y": -0.163,
+          "z": 3.4
+        }
+      },
+      {
+        "name": "nom_recto",
+        "usage": "nom de la station, texte blanc",
+        "offsetPosition": {
+          "x": -0.57,
+          "y": 2.93,
+          "z": 0.103
+        },
+        "offsetRotation": {
+          "x": 0,
+          "y": 0.0,
+          "z": 0
+        },
+        "width": 0.8,
+        "height": 0.42,
+        "blender": {
+          "x": 0.57,
+          "y": -0.103,
+          "z": 2.93
+        }
+      },
+      {
+        "name": "lignes_recto",
+        "usage": "pastilles des lignes desservies",
+        "offsetPosition": {
+          "x": -0.57,
+          "y": 2.16,
+          "z": 0.115
+        },
+        "offsetRotation": {
+          "x": 0,
+          "y": 0.0,
+          "z": 0
+        },
+        "width": 0.76,
+        "height": 0.88,
+        "blender": {
+          "x": 0.57,
+          "y": -0.115,
+          "z": 2.16
+        }
+      },
+      {
+        "name": "info_recto",
+        "usage": "plan / informations",
+        "offsetPosition": {
+          "x": -0.57,
+          "y": 1.2,
+          "z": 0.115
+        },
+        "offsetRotation": {
+          "x": 0,
+          "y": 0.0,
+          "z": 0
+        },
+        "width": 0.76,
+        "height": 0.76,
+        "blender": {
+          "x": 0.57,
+          "y": -0.115,
+          "z": 1.2
+        }
+      },
+      {
+        "name": "picto_verso",
+        "usage": "logo exploitant (métro), sur le chapeau",
+        "offsetPosition": {
+          "x": 0.0,
+          "y": 3.4,
+          "z": -0.163
+        },
+        "offsetRotation": {
+          "x": 0,
+          "y": 180.0,
+          "z": 0
+        },
+        "width": 0.28,
+        "height": 0.28,
+        "blender": {
+          "x": 0.0,
+          "y": 0.163,
+          "z": 3.4
+        }
+      },
+      {
+        "name": "nom_verso",
+        "usage": "nom de la station, texte blanc",
+        "offsetPosition": {
+          "x": -0.57,
+          "y": 2.93,
+          "z": -0.103
+        },
+        "offsetRotation": {
+          "x": 0,
+          "y": 180.0,
+          "z": 0
+        },
+        "width": 0.8,
+        "height": 0.42,
+        "blender": {
+          "x": 0.57,
+          "y": 0.103,
+          "z": 2.93
+        }
+      },
+      {
+        "name": "lignes_verso",
+        "usage": "pastilles des lignes desservies",
+        "offsetPosition": {
+          "x": -0.57,
+          "y": 2.16,
+          "z": -0.115
+        },
+        "offsetRotation": {
+          "x": 0,
+          "y": 180.0,
+          "z": 0
+        },
+        "width": 0.76,
+        "height": 0.88,
+        "blender": {
+          "x": 0.57,
+          "y": 0.115,
+          "z": 2.16
+        }
+      },
+      {
+        "name": "info_verso",
+        "usage": "plan / informations",
+        "offsetPosition": {
+          "x": -0.57,
+          "y": 1.2,
+          "z": -0.115
+        },
+        "offsetRotation": {
+          "x": 0,
+          "y": 180.0,
+          "z": 0
+        },
+        "width": 0.76,
+        "height": 0.76,
+        "blender": {
+          "x": 0.57,
+          "y": 0.115,
+          "z": 1.2
+        }
+      }
+    ]
+  }
+}

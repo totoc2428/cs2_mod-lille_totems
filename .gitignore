@@ -1,0 +1,6 @@
+__pycache__/
+*.blend1
+bin/
+obj/
+.vs/
+*.user
